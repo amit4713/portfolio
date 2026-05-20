@@ -419,6 +419,48 @@
       color: var(--muted);
     }
 
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Menu Button */
+    .menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--text);
+      z-index: 1001;
+    }
+
+    /* Project Links */
+    .project-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .project-links a {
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .project-links a:hover {
+      background: var(--primary);
+      color: #000;
+    }
+
     @media (max-width: 850px) {
       .hero,
       .about-grid,
@@ -426,8 +468,27 @@
         grid-template-columns: 1fr;
       }
 
+      .menu-btn {
+        display: block;
+      }
+
       .nav-links {
-        display: none;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(15px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+        border-left: 1px solid var(--border);
+        z-index: 1000;
+      }
+      .nav-links.active {
+        right: 0;
       }
 
       .hero {
@@ -454,6 +515,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
+        <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
       </nav>
     </div>
   </header>
@@ -464,7 +526,7 @@
         <div class="badge"><i class="fa-solid fa-code"></i> Student Developer & Project Builder</div>
         <h1>Hi, I’m <span>Amit Wadar</span></h1>
         <p>
-          I create clean, responsive, and user-friendly web applications using technologies like HTML, CSS, JavaScript, React, Node.js, Java, MySQL, and MongoDB. I enjoy building academic and real-world style projects with modern UI design.
+          I engineer clean, responsive, and highly functional web applications using modern technologies like React, Node.js, and Java. I am passionate about transforming ideas into elegant, user-centric digital experiences.
         </p>
         <div class="buttons">
           <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-eye"></i> View Projects</a>
@@ -494,13 +556,13 @@
           <div class="card">
             <h3>Who I Am</h3>
             <p>
-              I am a student developer passionate about web development, project building, and learning new technologies. I like creating websites and applications that are simple to use, visually attractive, and technically strong.
+              I am a dedicated software developer with a strong passion for full-stack web development. I thrive on solving complex problems and continuously expanding my technical skillset to build robust and scalable applications.
             </p>
           </div>
           <div class="card">
             <h3>What I Do</h3>
             <p>
-              I work on frontend design, backend development, database connectivity, and complete project documentation. My main focus is building portfolio-ready college projects with clean design and working functionality.
+              I specialize in end-to-end development, from crafting intuitive, pixel-perfect frontend interfaces to architecting secure backend APIs and managing databases. I build solutions that prioritize both performance and aesthetic appeal.
             </p>
           </div>
         </div>
@@ -538,6 +600,10 @@
             <h3>Smart Study Planner</h3>
             <p>A MERN stack academic planning system for managing tasks, notes, focus sessions, weekly plans, and student productivity.</p>
             <div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span></div>
+            <div class="project-links">
+              <a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
+              <a href="#" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+            </div>
           </div>
 
           <div class="project">
@@ -545,6 +611,10 @@
             <h3>ANshop Clothing Store</h3>
             <p>An online clothing store project with product pages, user login, cart, orders, admin panel, and MySQL database connectivity.</p>
             <div class="tags"><span>Java</span><span>Servlet</span><span>JSP</span><span>MySQL</span></div>
+            <div class="project-links">
+              <a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
+              <a href="#" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+            </div>
           </div>
 
           <div class="project">
@@ -552,6 +622,10 @@
             <h3>Student Performance Prediction</h3>
             <p>A Flask-based system for predicting and analyzing student performance with dashboard, charts, records, and insights.</p>
             <div class="tags"><span>Python</span><span>Flask</span><span>Charts</span><span>Dashboard</span></div>
+            <div class="project-links">
+              <a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
+              <a href="#" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+            </div>
           </div>
         </div>
       </div>
@@ -566,18 +640,19 @@
         <div class="contact-grid">
           <div class="card">
             <h3>Get In Touch</h3>
-            <div class="contact-item"><i class="fa-solid fa-envelope"></i><span>amitvadar4713@gmail.com</span></div>
+            <a href="mailto:amitvadar4713@gmail.com" class="contact-item"><i class="fa-solid fa-envelope"></i><span>amitvadar4713@gmail.com</span></a>
             <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Urun Islampur, Maharashtra, India - 415409</span></div>
-            <div class="contact-item"><i class="fa-brands fa-github"></i><span>github.com</span></div>
-            <div class="contact-item"><i class="fa-brands fa-linkedin"></i><span>linkedin.com</span></div>
+            <a href="#" target="_blank" class="contact-item"><i class="fa-brands fa-github"></i><span>github.com</span></a>
+            <a href="#" target="_blank" class="contact-item"><i class="fa-brands fa-linkedin"></i><span>linkedin.com</span></a>
           </div>
 
           <div class="card">
             <h3>Send Message</h3>
-            <form>
-              <input type="text" placeholder="Your Name" required>
-              <input type="email" placeholder="Your Email" required>
-              <textarea placeholder="Your Message" required></textarea>
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+              <input type="text" name="name" placeholder="Your Name" required>
+              <input type="email" name="email" placeholder="Your Email" required>
+              <textarea name="message" placeholder="Your Message" required></textarea>
               <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
             </form>
           </div>
@@ -603,5 +678,70 @@
       <p>© 2026 Amit Wadar. All Rights Reserved.</p>
     </div>
   </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.querySelector('.menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = menuBtn.querySelector('i');
+      if (navLinks.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = menuBtn.querySelector('i');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      });
+    });
+
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.card, .project, .skill, .section-title');
+    revealElements.forEach(el => el.classList.add('reveal'));
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Active Navigation State on Scroll
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= (sectionTop - sectionHeight / 3)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.style.color = 'var(--muted)';
+        if (item.getAttribute('href').includes(current) && current !== '') {
+          item.style.color = 'var(--primary)';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
